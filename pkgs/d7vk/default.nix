@@ -3,8 +3,10 @@
   # native inputs:
   meson,
   ninja,
+  pkg-config,
   glslang,
   python3,
+  hwdata,
   pins,
   windows,
   stdenv,
@@ -29,6 +31,8 @@ stdenv.mkDerivation {
     meson
     ninja
     glslang
+    hwdata
+    pkg-config
   ];
 
   strictDeps = true;
