@@ -1065,9 +1065,9 @@
    "module": "sha256-Xb0DivJAAzVkt9JRyrzdfPBlNTPKEm4ftycni811iY4=",
    "pom": "sha256-CAtFBfgR3rG4MfdNd4u5M/xJcDpqjTcohrJucb5AZ+A="
   },
-  "org/controlsfx#controlsfx/11.2.6": {
-   "jar": "sha256-lLmMwAtAtkfx12ivn63lPmpUQyKtCbQw8QYdG9jp5Gk=",
-   "pom": "sha256-GSfG0W5Qu2lh3V2ZoeYJUaXQUskBbGoSo6kAfOhzo/Q="
+  "org/controlsfx#controlsfx/11.2.7": {
+   "jar": "sha256-1+Kf4ThAZ0zR0VvUf/CGp5VvCk8bAN/H8VhSOw1XLx0=",
+   "pom": "sha256-XR2/QEY40I8Gk8hoc8uNohHbHgojyp/31ndQd0eFZ+w="
   },
   "org/eclipse/ee4j#project/1.0.7": {
    "pom": "sha256-IFwDmkLLrjVW776wSkg+s6PPlVC9db+EJg3I8oIY8QU="
