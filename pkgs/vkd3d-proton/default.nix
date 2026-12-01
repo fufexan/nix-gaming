@@ -14,6 +14,11 @@ stdenv.mkDerivation {
   pname = "vkd3d-proton";
   version = lib.removePrefix "v" pins.vkd3d-proton.version;
 
+  outputs = [
+    "out"
+  ]
+  ++ (if stdenv.hostPlatform.isWindows then [ "bin" ] else [ "dev" ]);
+
   separateDebugInfo = true;
 
   src = pins.vkd3d-proton;

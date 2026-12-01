@@ -15,6 +15,11 @@ stdenv.mkDerivation {
   version = lib.removePrefix "v" dxvk-sarek.version;
   src = dxvk-sarek;
 
+  outputs = [
+    "bin"
+    "out"
+  ];
+
   nativeBuildInputs = [
     meson
     ninja

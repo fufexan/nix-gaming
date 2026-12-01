@@ -16,15 +16,24 @@ stdenv.mkDerivation {
 
   src = dxvk-nvapi;
 
-  strictDeps = true;
+  outputs = [
+    "bin"
+    "out"
+  ];
+
   nativeBuildInputs = [
     pkg-config
     meson
     ninja
   ];
-  buildInputs = lib.optional stdenv.hostPlatform.isWindows windows.pthreads;
+
+  buildInputs = [ windows.pthreads ];
+
   mesonBuildType = "release";
+
   doCheck = true;
+
+  strictDeps = true;
   __structuredAttrs = true;
 
   meta = {
@@ -32,8 +41,7 @@ stdenv.mkDerivation {
     homepage = "https://github.com/jp7677/dxvk-nvapi";
     changelog = "https://github.com/jp7677/dxvk-nvapi/releases";
     license = lib.licenses.mit;
-    badPlatforms = lib.platforms.darwin;
-    platforms = lib.platforms.unix ++ lib.platforms.windows;
+    platforms = lib.platforms.windows;
     maintainers = with lib.maintainers; [ fuzen ];
   };
 }
