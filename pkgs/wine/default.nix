@@ -42,8 +42,8 @@ let
         gecko64
       ];
       mingwGccs = with pkgsCross; [
-        mingw32.buildPackages.gcc13
-        mingwW64.buildPackages.gcc13
+        mingw-msvcrt-i686.buildPackages.gcc13
+        mingw-msvcrt-x86_64.buildPackages.gcc13
       ];
       monos = with sources; [ mono ];
       pkgArches = [
@@ -63,8 +63,8 @@ let
       "--enable-archs=x86_64,i386"
     ];
     mingwGccs = with pkgsCross; [
-      mingw32.buildPackages.gcc
-      mingwW64.buildPackages.gcc
+      mingw-msvcrt-i686.buildPackages.gcc
+      mingw-msvcrt-x86_64.buildPackages.gcc
     ];
     pkgArches = [ pkgs ];
     inherit stdenv;

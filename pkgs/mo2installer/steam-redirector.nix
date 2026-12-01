@@ -16,7 +16,7 @@ let
       })
     );
 in
-(useWin32ThreadModel pkgsCross.mingwW64.stdenv).mkDerivation {
+(useWin32ThreadModel pkgsCross.mingw-msvcrt-x86_64.stdenv).mkDerivation {
   pname = "steam-redirector";
   inherit version src;
 

@@ -14,7 +14,7 @@ stdenv.mkDerivation {
   src = rpc-bridge;
 
   nativeBuildInputs = [
-    pkgsCross.mingwW64.stdenv.cc
+    pkgsCross.mingw-msvcrt-x86_64.stdenv.cc
   ];
 
   makeFlags = [

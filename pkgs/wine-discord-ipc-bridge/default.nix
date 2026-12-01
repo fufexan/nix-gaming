@@ -16,7 +16,7 @@ stdenv.mkDerivation {
   src = pin;
 
   nativeBuildInputs = [
-    pkgsCross.mingw32.stdenv.cc
+    pkgsCross.mingw-msvcrt-i686.stdenv.cc
     wine
   ];
 
