@@ -4,7 +4,7 @@
   meson,
   ninja,
   glslang,
-  wine64,
+  wineWow64Packages,
   # cross compile inputs:
   stdenv,
   windows,
@@ -14,24 +14,23 @@ stdenv.mkDerivation {
   pname = "vkd3d-proton";
   version = lib.removePrefix "v" pins.vkd3d-proton.version;
 
-  enableParallelBuilding = true;
   separateDebugInfo = true;
 
   src = pins.vkd3d-proton;
-
-  buildInputs = lib.optionals stdenv.targetPlatform.isWindows [
-    windows.mcfgthreads
-    windows.pthreads
-  ];
 
   depsBuildBuild = [
     meson
     ninja
     glslang
-    wine64
+    wineWow64Packages.minimal
+  ];
+
+  buildInputs = lib.optionals stdenv.targetPlatform.isWindows [
+    windows.pthreads
   ];
 
   strictDeps = true;
+  __structuredAttrs = true;
 
   # Manually pass pinned version info through to vcs_tag since we don't have .git
   postPatch = ''
@@ -50,10 +49,10 @@ stdenv.mkDerivation {
     # so if we don't use it the resulting dlls will try to link to libstdc++ as a dll
     # and that doesn't work since it isn't built as one and won't be in the wine prefix
     lib.optionals (stdenv.targetPlatform.system == "x86_64-windows") [
-      "--cross-file build-win64.txt"
+      "--cross-file=build-win64.txt"
     ]
     ++ lib.optionals (stdenv.targetPlatform.system == "i686-windows") [
-      "--cross-file build-win32.txt"
+      "--cross-file=build-win32.txt"
     ];
 
   meta = {
