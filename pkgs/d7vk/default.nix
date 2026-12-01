@@ -21,6 +21,11 @@ stdenv.mkDerivation {
 
   separateDebugInfo = true;
 
+  outputs = [
+    "bin"
+    "out"
+  ];
+
   nativeBuildInputs = [
     python3
   ];

@@ -108,7 +108,6 @@
           dxvk-gplasync-lowlatency-w32 = buildDxvkGplAll pkgs.pkgsCross.mingw-msvcrt-i686.callPackage;
           dxvk-gplasync-lowlatency-w64 = buildDxvkGplAll pkgs.pkgsCross.mingw-msvcrt-x86_64.callPackage;
 
-          dxvk-nvapi = pkgs.callPackage ./dxvk { inherit pins; };
           dxvk-nvapi-w32 = pkgs.pkgsCross.mingw-msvcrt-i686.callPackage ./dxvk-nvapi { inherit pins; };
           dxvk-nvapi-w64 = pkgs.pkgsCross.mingw-msvcrt-x86_64.callPackage ./dxvk-nvapi { inherit pins; };
 

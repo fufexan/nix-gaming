@@ -1,4 +1,4 @@
 # nix-build/nix build symlinks
-result
+result*
 .pre-commit-config.yaml
 .direnv

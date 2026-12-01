@@ -46,6 +46,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   separateDebugInfo = true;
 
+  outputs = [
+    "out"
+  ]
+  ++ (if stdenv.hostPlatform.isWindows then [ "bin" ] else [ "dev" ]);
+
   nativeBuildInputs = [
     python3
   ]
