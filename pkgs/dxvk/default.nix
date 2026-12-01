@@ -92,8 +92,9 @@ stdenv.mkDerivation (finalAttrs: {
     (dxvk-gplasync + "/patches/global-dxvk.conf.patch")
   ];
 
+  mesonBuildType = "release";
+
   mesonFlags = [
-    "--buildtype=release"
     (lib.mesonEnable "native_sdl3" withSdl3)
     (lib.mesonEnable "native_sdl2" withSdl2)
     (lib.mesonEnable "native_glfw" withGlfw)
