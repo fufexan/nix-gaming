@@ -3,6 +3,7 @@
   lib,
   pins,
   pkgsCross,
+  bash,
 }:
 let
   inherit (pins) rpc-bridge;
@@ -17,12 +18,17 @@ stdenv.mkDerivation {
     pkgsCross.mingwW64.stdenv.cc
   ];
 
+  buildInputs = [ bash ];
+
   makeFlags = [
     "GIT_COMMIT=${builtins.substring 0 7 rpc-bridge.revision}"
     "GIT_BRANCH=master"
   ];
 
   enableParallelBuilding = true;
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   installPhase = ''
     runHook preInstall
