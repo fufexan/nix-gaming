@@ -42,9 +42,7 @@ stdenv.mkDerivation {
     patchShebangs ./
   '';
 
-  mesonFlags = [
-    "--buildtype=release"
-  ];
+  mesonBuildType = "release";
 
   meta = {
     license = lib.licenses.zlib;

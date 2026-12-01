@@ -42,19 +42,19 @@ stdenv.mkDerivation {
       "'echo', '${pins.vkd3d-proton.version}'"
   '';
 
-  mesonFlags = [
-    "--buildtype=release"
-  ]
-  # nix's cross compile already sets up most things correctly so the cross-file shouldn't be needed
-  # however vkd3d-proton relies on the cross-file to set up static build flags
-  # so if we don't use it the resulting dlls will try to link to libstdc++ as a dll
-  # and that doesn't work since it isn't built as one and won't be in the wine prefix
-  ++ lib.optionals (stdenv.targetPlatform.system == "x86_64-windows") [
-    "--cross-file build-win64.txt"
-  ]
-  ++ lib.optionals (stdenv.targetPlatform.system == "i686-windows") [
-    "--cross-file build-win32.txt"
-  ];
+  mesonBuildType = "release";
+
+  mesonFlags =
+    # nix's cross compile already sets up most things correctly so the cross-file shouldn't be needed
+    # however vkd3d-proton relies on the cross-file to set up static build flags
+    # so if we don't use it the resulting dlls will try to link to libstdc++ as a dll
+    # and that doesn't work since it isn't built as one and won't be in the wine prefix
+    lib.optionals (stdenv.targetPlatform.system == "x86_64-windows") [
+      "--cross-file build-win64.txt"
+    ]
+    ++ lib.optionals (stdenv.targetPlatform.system == "i686-windows") [
+      "--cross-file build-win32.txt"
+    ];
 
   meta = {
     license = lib.licenses.lgpl21;
