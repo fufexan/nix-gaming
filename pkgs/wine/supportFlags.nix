@@ -46,6 +46,7 @@ rec {
     gphoto2Support = true;
     krb5Support = true;
     embedInstallers = true;
+    smartcardSupport = true;
     # re-enabled for newer Wine versions
     waylandSupport = true;
     ffmpegSupport = true;
