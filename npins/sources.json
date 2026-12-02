@@ -157,10 +157,10 @@
       "version_upper_bound": null,
       "release_prefix": null,
       "submodules": false,
-      "version": "3.3.17",
-      "revision": "6d07ab6c5b98c4d8df74f24796d7be2f245682a8",
-      "url": "https://api.github.com/repos/FAForever/java-ice-adapter/tarball/refs/tags/3.3.17",
-      "hash": "sha256-KGuQFWpJuneKQrMMD0UvL1UnzF//OlGLHmE+gyoD5UE="
+      "version": "v3.4.0",
+      "revision": "1d1bd6d3036a8f23e8a3c8aac960f89dc9379ce0",
+      "url": "https://api.github.com/repos/FAForever/java-ice-adapter/tarball/refs/tags/v3.4.0",
+      "hash": "sha256-7rQTyfJcZynxFP7CoBMwgGKbzx4aM31rjMbJ9rzbMko="
     },
     "faf-uid": {
       "type": "GitRelease",
