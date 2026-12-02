@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional withGlfw glfw;
 
   buildInputs =
-    lib.optionals stdenv.targetPlatform.isWindows [ windows.pthreads ] ++ lib.optional withGlfw glfw;
+    lib.optionals stdenv.hostPlatform.isWindows [ windows.pthreads ] ++ lib.optional withGlfw glfw;
 
   depsBuildBuild = [
     meson

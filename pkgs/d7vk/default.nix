@@ -25,7 +25,7 @@ stdenv.mkDerivation {
     python3
   ];
 
-  buildInputs = lib.optionals stdenv.targetPlatform.isWindows [ windows.pthreads ];
+  buildInputs = lib.optionals stdenv.hostPlatform.isWindows [ windows.pthreads ];
 
   depsBuildBuild = [
     meson
