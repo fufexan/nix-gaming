@@ -25,7 +25,7 @@ stdenv.mkDerivation {
     wineWow64Packages.minimal
   ];
 
-  buildInputs = lib.optionals stdenv.targetPlatform.isWindows [
+  buildInputs = lib.optionals stdenv.hostPlatform.isWindows [
     windows.pthreads
   ];
 
@@ -48,10 +48,10 @@ stdenv.mkDerivation {
     # however vkd3d-proton relies on the cross-file to set up static build flags
     # so if we don't use it the resulting dlls will try to link to libstdc++ as a dll
     # and that doesn't work since it isn't built as one and won't be in the wine prefix
-    lib.optionals (stdenv.targetPlatform.system == "x86_64-windows") [
+    lib.optionals (stdenv.hostPlatform.system == "x86_64-windows") [
       "--cross-file=build-win64.txt"
     ]
-    ++ lib.optionals (stdenv.targetPlatform.system == "i686-windows") [
+    ++ lib.optionals (stdenv.hostPlatform.system == "i686-windows") [
       "--cross-file=build-win32.txt"
     ];
 
