@@ -39,12 +39,10 @@ let
     ]
     ++ lib.optional (!enableJfx) "-PjavafxClasspath=compileOnly";
 
-    gradleBuildTask = ":ice-adapter:shadowJar";
+    gradleBuildTask = "shadowJar";
 
     installPhase = ''
-      cp ice-adapter/build/libs/faf-ice-adapter-${version}-${
-        if enableJfx then "linux" else "nojfx"
-      }.jar $out
+      cp build/libs/faf-ice-adapter-${version}-${if enableJfx then "linux" else "nojfx"}.jar $out
     '';
 
     mitmCache = gradle.fetchDeps {
