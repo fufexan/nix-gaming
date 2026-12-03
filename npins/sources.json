@@ -211,6 +211,22 @@
       "hash": "sha256-OkPEh0axWs3gUoUyplQexYpEXxyCDYWm5BQpwB2PIqA=",
       "frozen": true
     },
+    "nvcuda": {
+      "type": "GitRelease",
+      "repository": {
+        "type": "GitHub",
+        "owner": "SveSop",
+        "repo": "nvcuda"
+      },
+      "pre_releases": false,
+      "version_upper_bound": null,
+      "release_prefix": null,
+      "submodules": false,
+      "version": "v0.7",
+      "revision": "a9a27d199b43c69154bf4def22a2ed2492949ca5",
+      "url": "https://api.github.com/repos/SveSop/nvcuda/tarball/refs/tags/v0.7",
+      "hash": "sha256-TqkfjI/jK8lNhmFGxBFYx1BqWBYZ0YXY/j6K/3UaON8="
+    },
     "proton-osu": {
       "type": "GitRelease",
       "repository": {

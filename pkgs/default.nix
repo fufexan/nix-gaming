@@ -137,6 +137,8 @@
 
           northstar-proton = pkgs.callPackage ./titanfall/northstar-proton.nix { };
 
+          nvcuda = pkgs.callPackage ./nvcuda { inherit pins; };
+
           osu-mime = pkgs.callPackage ./osu-mime { };
 
           osu-lazer-bin = pkgs.callPackage ./osu-lazer-bin {
@@ -232,6 +234,7 @@
               vkd3d-proton-w64
               dxvk-nvapi-w32
               dxvk-nvapi-w64
+              nvcuda
               cnc-ddraw
               d7vk-w32
               dxvk-sarek-w32
