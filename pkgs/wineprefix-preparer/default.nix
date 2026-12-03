@@ -6,6 +6,7 @@
   vkd3d-proton-w32,
   dxvk-nvapi-w32,
   dxvk-nvapi-w64,
+  nvcuda,
   writeShellScriptBin,
   withDdraw ? false,
   cnc-ddraw,
@@ -90,6 +91,17 @@ writeShellScriptBin "wineprefix-preparer" ''
   echo "Installing dxvk-nvapi DLLs"
   install -v -D -m644 -t "$win64_sys_path" ${dxvk-nvapi64}/bin/*.dll
   install -v -D -m644 -t "$win32_sys_path" ${dxvk-nvapi32}/bin/*.dll
+
+  if [ -d /run/opengl-driver/lib/nvidia/wine ]; then
+    echo "Linking NVIDIA DLSS DLLs from /run/opengl-driver/lib/nvidia/wine to $win64_sys_path"
+    for f in /run/opengl-driver/lib/nvidia/wine/*; do
+      [ -f "$f" ] || continue
+      ln -sfn "$f" "$win64_sys_path/"
+    done
+
+    rm -f "$win64_sys_path/nvcuda.dll"
+    install -v -D -m755 "${nvcuda}/lib/nvcuda.dll.so" "$win64_sys_path/nvcuda.dll"
+  fi
 
   echo "Adding native DllOverrides"
   for dll in dxgi d3d8 d3d9 d3d10core d3d11 d3d12 d3d12core; do
