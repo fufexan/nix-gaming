@@ -16,6 +16,15 @@
   dxvk-sarek-w64,
   withDxvkSarek ? false,
 }:
+let
+  dxvk32 = (if withDxvkSarek then dxvk-sarek-w32 else dxvk-w32).bin;
+  dxvk64 = (if withDxvkSarek then dxvk-sarek-w64 else dxvk-w64).bin;
+  vkd3d-proton32 = vkd3d-proton-w32.bin;
+  vkd3d-proton64 = vkd3d-proton-w64.bin;
+  dxvk-nvapi32 = dxvk-nvapi-w32.bin;
+  dxvk-nvapi64 = dxvk-nvapi-w64.bin;
+  d7vk32 = d7vk-w32.bin;
+in
 # This installer is completely custom rather than using upstream scripts.
 # dxvk is getting rid of their install script and vkd3d-proton's failed when ran more than once
 # Since we need a custom one for dxvk it was easiest to just do both in one script
@@ -35,11 +44,9 @@ writeShellScriptBin "wineprefix-preparer" ''
   echo "Killing running wine processes/wineserver"
   wineserver -k || true
 
-  ${lib.optionalString (withD7vk || withDxvkSarek) ''
-    echo "Removing existing DDraw to avoid stale DLLs in configured prefixes"
-    rm -f "$WINEPREFIX/drive_c/windows/system32/ddraw.dll" || true
-    rm -f "$WINEPREFIX/drive_c/windows/syswow64/ddraw.dll" || true
-  ''}
+  echo "Resetting DDraw to Wine default"
+  rm -f "$WINEPREFIX/drive_c/windows/syswow64/ddraw.dll" || true
+  wine reg delete 'HKEY_CURRENT_USER\Software\Wine\DllOverrides' /v ddraw /f >/dev/null 2>&1 || true
 
   echo "Running wineboot -u to update prefix"
   WINEDEBUG=-all wineboot -u || :; sleep 1
@@ -56,7 +63,10 @@ writeShellScriptBin "wineprefix-preparer" ''
   echo "Found 32 bit path $win32_sys_path and 64 bit path $win64_sys_path"
 
   echo "Removing existing dxvk and vkd3d-proton DLLs"
-  rm -rf {"$win32_sys_path","$win64_sys_path"}/{dxgi,d3d9,d3d10core,d3d11,d3d12,d3d12core}.dll
+  rm -rf {"$win32_sys_path","$win64_sys_path"}/{dxgi,d3d8,d3d9,d3d10core,d3d11,d3d12,d3d12core}.dll
+
+  echo "Removing existing dxvk-nvapi DLLs"
+  rm -rf {"$win32_sys_path","$win64_sys_path"}/{nvapi,nvapi64,nvofapi64}.dll
 
   ${lib.optionalString withCncDdraw ''
     echo "Removing existing DDraw"
@@ -64,36 +74,25 @@ writeShellScriptBin "wineprefix-preparer" ''
     rm -f "$win32_sys_path/cnc-ddraw config.exe" || true
     rm -rf "$win32_sys_path/Shaders" || true
   ''}
-  ${lib.optionalString withD7vk ''
-    echo "Renaming existing DDraw"
+  ${lib.optionalString (withD7vk || withDxvkSarek) ''
+    echo "Renaming existing 32-bit DDraw"
     mv "$win32_sys_path/ddraw.dll" "$win32_sys_path/ddraw_.dll" || true
-  ''}
-  ${lib.optionalString withDxvkSarek ''
-    echo "Renaming existing DDraw"
-    mv "$win32_sys_path/ddraw.dll" "$win32_sys_path/ddraw_.dll" || true
-    mv "$win64_sys_path/ddraw.dll" "$win64_sys_path/ddraw_.dll" || true
   ''}
 
   echo "Installing dxvk DLLs"
-  install -v -D -m644 -t "$win64_sys_path" ${
-    if withDxvkSarek then dxvk-sarek-w64 else dxvk-w64
-  }/bin/*.dll
-  install -v -D -m644 -t "$win32_sys_path" ${
-    if withDxvkSarek then dxvk-sarek-w32 else dxvk-w32
-  }/bin/*.dll
+  install -v -D -m644 -t "$win64_sys_path" ${dxvk64}/bin/*.dll
+  install -v -D -m644 -t "$win32_sys_path" ${dxvk32}/bin/*.dll
 
   echo "Installing vkd3d-proton DLLs"
-  install -v -D -m644 -t "$win64_sys_path" ${vkd3d-proton-w64}/bin/*.dll
-  install -v -D -m644 -t "$win32_sys_path" ${vkd3d-proton-w32}/bin/*.dll
+  install -v -D -m644 -t "$win64_sys_path" ${vkd3d-proton64}/bin/*.dll
+  install -v -D -m644 -t "$win32_sys_path" ${vkd3d-proton32}/bin/*.dll
 
   echo "Installing dxvk-nvapi DLLs"
-  install -v -D -m644 -t "$win64_sys_path" ${dxvk-nvapi-w32}/bin/*.dll
-  install -v -D -m644 -t "$win32_sys_path" ${dxvk-nvapi-w32}/bin/*.dll
-  install -v -D -m644 -t "$win64_sys_path" ${dxvk-nvapi-w64}/bin/*.dll
-  install -v -D -m644 -t "$win32_sys_path" ${dxvk-nvapi-w64}/bin/*.dll
+  install -v -D -m644 -t "$win64_sys_path" ${dxvk-nvapi64}/bin/*.dll
+  install -v -D -m644 -t "$win32_sys_path" ${dxvk-nvapi32}/bin/*.dll
 
   echo "Adding native DllOverrides"
-  for dll in dxgi d3d9 d3d10core d3d11 d3d12 d3d12core; do
+  for dll in dxgi d3d8 d3d9 d3d10core d3d11 d3d12 d3d12core; do
     wine reg add 'HKEY_CURRENT_USER\Software\Wine\DllOverrides' /v $dll /d native /f >/dev/null 2>&1
   done
 
@@ -110,12 +109,12 @@ writeShellScriptBin "wineprefix-preparer" ''
     ''}
     ${lib.optionalString withD7vk ''
       echo "Using d7vk"
-      cp -r --no-preserve=all "${d7vk-w32}/bin/ddraw.dll" "$win32_sys_path/ddraw.dll"
+      cp -r --no-preserve=all "${d7vk32}/bin/ddraw.dll" "$win32_sys_path/ddraw.dll"
     ''}
   ''}
 
   ${lib.optionalString (withDxvkSarek || withCncDdraw || withD7vk) ''
-    echo "Adding native DDraw Override"
-    wine reg add 'HKEY_CURRENT_USER\Software\Wine\DllOverrides' /v ddraw /d native /f >/dev/null 2>&1
+    echo "Adding DDraw Override (native,builtin)"
+    wine reg add 'HKEY_CURRENT_USER\Software\Wine\DllOverrides' /v ddraw /d native,builtin /f >/dev/null 2>&1
   ''}
 ''
