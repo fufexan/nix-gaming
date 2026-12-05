@@ -297,10 +297,10 @@
       "version_upper_bound": null,
       "release_prefix": null,
       "submodules": true,
-      "version": "v3.1",
-      "revision": "4522cc1a8b1347f1ab1b0f7b14a23ed9444d95d1",
+      "version": "v3.2",
+      "revision": "16ff748bd71a8662ac993fdf66f79370357608c4",
       "url": null,
-      "hash": "sha256-61stB+b8HS9X3ElpmUPW64ud7FtO8JXA4HliMcJKFj0="
+      "hash": "sha256-A8SwR06M6fx1BlVE6J6BQIebrfNQYhFNSa1hJY6uZyY="
     },
     "wine-cachyos": {
       "type": "GitRelease",
