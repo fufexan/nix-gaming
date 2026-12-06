@@ -11,10 +11,10 @@
       "version_upper_bound": null,
       "release_prefix": null,
       "submodules": true,
-      "version": "v2.4",
-      "revision": "c3c00e88d8594d75ea257238ccb98904856969f3",
+      "version": "v2.5",
+      "revision": "555856e80a604da286463ebda2ad1dc883abadf1",
       "url": null,
-      "hash": "sha256-LaWlA7iRY5lIh2KY8l57/ANSgpUqpgmcuummanccssk=",
+      "hash": "sha256-6MMJ/2H1dlKqONG/KQWKNPBppYNXro/L0h+SIh1yw3k=",
       "frozen": true
     },
     "downlords-faf-client": {
@@ -157,10 +157,10 @@
       "version_upper_bound": null,
       "release_prefix": null,
       "submodules": false,
-      "version": "v3.4.0",
-      "revision": "1d1bd6d3036a8f23e8a3c8aac960f89dc9379ce0",
-      "url": "https://api.github.com/repos/FAForever/java-ice-adapter/tarball/refs/tags/v3.4.0",
-      "hash": "sha256-7rQTyfJcZynxFP7CoBMwgGKbzx4aM31rjMbJ9rzbMko="
+      "version": "3.4.1",
+      "revision": "ea8ee71624e1ca3449fc5bcb53f7a47a48c0767a",
+      "url": "https://api.github.com/repos/FAForever/java-ice-adapter/tarball/refs/tags/3.4.1",
+      "hash": "sha256-vamMfuQ0WLubBGaEw/r06GrFTs+2ic7xBtVbcOhDwts="
     },
     "faf-uid": {
       "type": "GitRelease",
