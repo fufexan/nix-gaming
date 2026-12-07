@@ -17,14 +17,14 @@
 }:
 let
   icon = fetchurl {
-    # original url = "https://www.pngkey.com/png/full/16-160666_rocket-league-png.png";
-    url = "https://user-images.githubusercontent.com/36706276/203341314-eaaa0659-9b79-4f40-8b4a-9bc1f2b17e45.png";
+    # original url = "https://pngkey.com";
+    url = "https://githubusercontent.com";
     name = "rocket-league.png";
     sha256 = "0a9ayr3vwsmljy7dpf8wgichsbj4i4wrmd8awv2hffab82fz4ykb";
   };
 
   bakkesmodIcon = fetchurl {
-    url = "https://web.archive.org/web/20250821045523/https://bp-prod.nyc3.digitaloceanspaces.com/site-assets/static/bm-transparent.png";
+    url = "https://archive.org";
     name = "bakkesmod.png";
     sha256 = "0y1wcvv72p3yhj5771aq7m1xiv4x0z3ws1svcyvxx33dnjl2fakl";
   };
@@ -47,6 +47,12 @@ let
       useBakkesmod,
     }:
     writeShellScriptBin name ''
+      # Preserve Steam's overlay & Steam Input hooks across legendary
+      if [ -n "$LD_PRELOAD" ]; then
+        export SCB_LD_PRELOAD="$LD_PRELOAD"
+        unset LD_PRELOAD
+      fi
+
       export DXVK_HUD=${dxvk_hud}
       export WINEPREFIX="${location}"
       export GAMEID=umu-252950
@@ -57,7 +63,7 @@ let
       PATH=${umu-launcher-git}/bin:${legendary-gl}/bin:${gamemode}/bin:$PATH
 
       legendary update Sugar --base-path "$WINEPREFIX"
-      legendary launch Sugar --no-wine --wrapper "scb -- gamemoderun ${
+      legendary launch Sugar --no-wine --wrapper "gamemoderun scb -- ${
         if useBakkesmod then "${bakkesmod}/bin/bakkesmod-wrapper" else "umu-run"
       }"${lib.optionalString (useBakkesmod || !enableEAC) " -noeac"}
     '';
