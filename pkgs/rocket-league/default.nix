@@ -57,7 +57,7 @@ let
       PATH=${umu-launcher-git}/bin:${legendary-gl}/bin:${gamemode}/bin:$PATH
 
       legendary update Sugar --base-path "$WINEPREFIX"
-      legendary launch Sugar --no-wine --wrapper "gamemoderun ${
+      legendary launch Sugar --no-wine --wrapper "scb -- gamemoderun ${
         if useBakkesmod then "${bakkesmod}/bin/bakkesmod-wrapper" else "umu-run"
       }"${lib.optionalString (useBakkesmod || !enableEAC) " -noeac"}
     '';
