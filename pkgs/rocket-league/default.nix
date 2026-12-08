@@ -24,9 +24,9 @@ let
   };
 
   bakkesmodIcon = fetchurl {
-    url = "https://bp-prod.nyc3.digitaloceanspaces.com/site-assets/static/bm-transparent.png";
+    url = "https://bakkesplugins.com/bm-transparent.png";
     name = "bakkesmod.png";
-    sha256 = "18n6hcab25n9i4v2vmq6p8v7ii17p4x9i9jx3b300lfqm56239y7";
+    sha256 = "sha256-x6chTKnYUQDGGl2mmDq5J8R4NroG1y02ickWsRSDxqI=";
   };
 
   bakkesmod = callPackage ./bakkesmod.nix {
