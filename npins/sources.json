@@ -60,10 +60,10 @@
       "version_upper_bound": null,
       "release_prefix": null,
       "submodules": true,
-      "version": "v3.2",
-      "revision": "fe14e89a64884b0006d1dff6d32ef05cf7b3e68e",
+      "version": "v3.2.1",
+      "revision": "d04838865fd525ab3509f57174e569422655496b",
       "url": null,
-      "hash": "sha256-oXU+dcRYKVa4fC0cNx4mc1493GhLviFd3CGZSVAORjY="
+      "hash": "sha256-isJjFQHymgW72N4SXBoRTDSI5Nj8Ih5dCJoYVLganoc="
     },
     "dxvk-gplasync": {
       "type": "GitRelease",
