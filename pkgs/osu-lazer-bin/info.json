@@ -7,8 +7,8 @@
   },
   "tachyon": {
     "query": "first | .tag_name",
-    "hash": "sha256-dkgSwMvsuBu1tzdeXdgBJ27imvArxVYo9UDb0tc/DPM=",
-    "storePath": "/nix/store/qqgbxl51i6ngkhhp2qh9adar0g9pax0x-osu.AppImage",
-    "version": "2026.1204.0-tachyon"
+    "hash": "sha256-AME9rmnjjZidCUU1+AKjrAXl/7uixSxlJ2ZBZFwo4+w=",
+    "storePath": "/nix/store/dx0cngy0gy961842c8xhq0cm87bghps3-osu.AppImage",
+    "version": "2026.1211.1-tachyon"
   }
 }
