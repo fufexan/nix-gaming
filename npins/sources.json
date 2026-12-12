@@ -385,9 +385,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "749b1b32bd17a2acf53f08cd189f0ddea7ae6dfa",
-      "url": "https://github.com/Kron4ek/wine-tkg/archive/749b1b32bd17a2acf53f08cd189f0ddea7ae6dfa.tar.gz",
-      "hash": "sha256-J56iLwoVVMS+NGVheCp0NVeHw9NAhTCJLtBJBDUJC+8="
+      "revision": "0fa3a09ebcaf53a9c2651e0a2da98be0e705ae62",
+      "url": "https://github.com/Kron4ek/wine-tkg/archive/0fa3a09ebcaf53a9c2651e0a2da98be0e705ae62.tar.gz",
+      "hash": "sha256-Vqawo+c1iogSAZOR4hExyJAVUNrZphAunj7kBFSxk9Q="
     },
     "winetricks": {
       "type": "Git",
