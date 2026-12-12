@@ -22,10 +22,7 @@
   pango,
   callPackage,
   uid ? callPackage ./uid.nix { inherit pins; },
-  ice-adapter ? callPackage ./ice-adapter.nix {
-    inherit pins;
-    enableJfx = false;
-  },
+  ice-adapter ? callPackage ./ice-adapter.nix { inherit pins; },
   unstable ? false,
   enablePatches ? true,
   enableUpdateCheck ? (!enablePatches),

@@ -3,7 +3,6 @@
   pins,
   stdenvNoCC,
   gradle_9,
-  enableJfx ? true,
 }:
 let
   gradle = gradle_9;
@@ -12,37 +11,18 @@ let
   src = pins.faf-ice-adapter;
   version = builtins.replaceStrings [ "v" ] [ "" ] src.version;
 
-  jfxPlatform =
-    if stdenvNoCC.hostPlatform.isDarwin then
-      (
-        if stdenvNoCC.hostPlatform.isAarch64 then
-          "mac-aarch64"
-        else if stdenvNoCC.hostPlatform.isx86_64 then
-          "mac"
-        else
-          null
-      )
-    else if stdenvNoCC.hostPlatform.isLinux then
-      "linux"
-    else
-      null;
-
-  self = stdenvNoCC.mkDerivation rec {
+  self = stdenvNoCC.mkDerivation {
     inherit pname version src;
     name = "${pname}-${version}.jar";
 
     nativeBuildInputs = [ gradle ];
 
-    gradleFlags = [
-      "-Pversion=${version}"
-      "-PjavafxPlatform=${jfxPlatform}"
-    ]
-    ++ lib.optional (!enableJfx) "-PjavafxClasspath=compileOnly";
+    gradleFlags = [ "-Pversion=${version}" ];
 
     gradleBuildTask = "shadowJar";
 
     installPhase = ''
-      cp build/libs/faf-ice-adapter-${version}-${if enableJfx then "linux" else "nojfx"}.jar $out
+      cp build/libs/faf-ice-adapter-${version}.jar $out
     '';
 
     mitmCache = gradle.fetchDeps {
@@ -55,12 +35,8 @@ let
 
     gradleUpdateScript = ''
       runHook preBuild
-      for jfxPlatform in {mac,mac-aarch64,linux}; do
-        gradleFlags="-Pversion=${version} -PjavafxPlatform=$jfxPlatform"
-        gradle nixDownloadDeps
-        gradleFlags="-Pversion=${version} -PjavafxPlatform=$jfxPlatform -PjavafxClasspath=compileOnly"
-        gradle nixDownloadDeps
-      done
+      gradleFlags="-Pversion=${version}"
+      gradle nixDownloadDeps
     '';
 
     meta = {
