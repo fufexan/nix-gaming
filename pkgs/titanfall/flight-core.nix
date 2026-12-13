@@ -6,7 +6,6 @@
   harfbuzz,
   fontconfig,
   freetype,
-  libz,
   libX11,
   mesa,
   libdrm,
@@ -14,6 +13,7 @@
   libxcb,
   libgpg-error,
   libGL,
+  zlib,
   makeWrapper,
 }:
 let
@@ -36,7 +36,6 @@ let
     harfbuzz
     fontconfig
     freetype
-    libz
     libX11
     mesa
     libdrm
@@ -44,6 +43,7 @@ let
     libxcb
     libgpg-error
     libGL
+    zlib
   ];
 in
 appimageTools.wrapType2 {
