@@ -141,10 +141,10 @@
       "version_upper_bound": null,
       "release_prefix": null,
       "submodules": true,
-      "version": "v1.14.1",
-      "revision": "0c0e8f6f62c7cb37dbf5d38413517efa00c08fef",
+      "version": "v1.15.0",
+      "revision": "7c76eed915ee4b9f88039adf3afd7723a5c6eea8",
       "url": null,
-      "hash": "sha256-FKXuxMkxwTS6LcYWA4y1/QcI3+j9sWISr0sHqtQqkcQ="
+      "hash": "sha256-kXGsgBBdo80fdQWh3dxaVrWV6J3KbVKtoClBLa+zimI="
     },
     "faf-ice-adapter": {
       "type": "GitRelease",
