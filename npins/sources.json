@@ -28,10 +28,10 @@
       "version_upper_bound": null,
       "release_prefix": null,
       "submodules": false,
-      "version": "v2026.11.2",
-      "revision": "347cb15d94e6e5dfd76145a371c8b13eab81ffa9",
-      "url": "https://api.github.com/repos/FAForever/downlords-faf-client/tarball/refs/tags/v2026.11.2",
-      "hash": "sha256-btW/Z5yBj9R0Ey8KcTh39ebq/g65mbBrZMH2sRNcZfU="
+      "version": "v2026.12.0",
+      "revision": "d55d95554d920433701b4f55f0f8057f93b17871",
+      "url": "https://api.github.com/repos/FAForever/downlords-faf-client/tarball/refs/tags/v2026.12.0",
+      "hash": "sha256-E+0rcaV0G/Mu1RyOd7O26mmAxgmUuQJcDOFiJ1d9cpg="
     },
     "downlords-faf-client-unstable": {
       "type": "GitRelease",
@@ -44,10 +44,10 @@
       "version_upper_bound": null,
       "release_prefix": null,
       "submodules": false,
-      "version": "v2026.11.2",
-      "revision": "347cb15d94e6e5dfd76145a371c8b13eab81ffa9",
-      "url": "https://api.github.com/repos/FAForever/downlords-faf-client/tarball/refs/tags/v2026.11.2",
-      "hash": "sha256-btW/Z5yBj9R0Ey8KcTh39ebq/g65mbBrZMH2sRNcZfU="
+      "version": "v2026.12.0",
+      "revision": "d55d95554d920433701b4f55f0f8057f93b17871",
+      "url": "https://api.github.com/repos/FAForever/downlords-faf-client/tarball/refs/tags/v2026.12.0",
+      "hash": "sha256-E+0rcaV0G/Mu1RyOd7O26mmAxgmUuQJcDOFiJ1d9cpg="
     },
     "dxvk": {
       "type": "GitRelease",

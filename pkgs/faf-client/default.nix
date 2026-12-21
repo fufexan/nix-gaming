@@ -38,6 +38,12 @@ let
 
   src = if unstable then pins.downlords-faf-client-unstable else pins.downlords-faf-client;
 
+  # nixpkgs nixDownloadDeps reads `configurations` at execution time, which the configuration cache forbids.
+  gradleCompatFlags = [
+    "-Dorg.gradle.configuration-cache=false"
+    "-Dorg.gradle.isolated-projects=false"
+  ];
+
   depsPath = if unstable then ./deps-unstable.json else ./deps-stable.json;
 
   meta = {
@@ -109,12 +115,14 @@ let
       gradle
     ];
 
+    # Drop the uid download tasks: the sandbox has no network, uid is built from source.
     postPatch = ''
-      sed -i '/.*\.outputs\.files,\?/d' build.gradle
-      sed -i "s#compileJava\\.dependsOn 'downloadNativeDependencies'##" build.gradle
-      sed -i "s#codacy-coverage-reporter:-SNAPSHOT#codacy-coverage-reporter:latest.integration#" build.gradle
+      sed -i -E \
+        -e '/^\s*download(Unix|Windows|MacOs)Uid,$/d' \
+        -e 's/dependsOn\(tasks\.processResources, downloadNativeDependencies\)/dependsOn(tasks.processResources)/' \
+        build.gradle.kts
     '';
-    gradleFlags = [
+    gradleFlags = gradleCompatFlags ++ [
       "-Dorg.gradle.java.home=${jdk}"
       "-Pversion=${version}"
       "-PjavafxPlatform=${jfxPlatform}"
@@ -179,9 +187,9 @@ let
     gradleUpdateScript = ''
       runHook preBuild
       for jfxPlatform in {mac,mac-aarch64,linux}; do
-        gradleFlags="-Dorg.gradle.java.home=${jdk} -Pversion=${version} -PjavafxPlatform=$jfxPlatform"
+        gradleFlags="${toString gradleCompatFlags} -Dorg.gradle.java.home=${jdk} -Pversion=${version} -PjavafxPlatform=$jfxPlatform"
         gradle nixDownloadDeps
-        gradleFlags="-Dorg.gradle.java.home=${jdk} -Pversion=${version} -PjavafxPlatform=$jfxPlatform -PjavafxClasspath=compileOnly"
+        gradleFlags="${toString gradleCompatFlags} -Dorg.gradle.java.home=${jdk} -Pversion=${version} -PjavafxPlatform=$jfxPlatform -PjavafxClasspath=compileOnly"
         gradle nixDownloadDeps
       done
     '';
