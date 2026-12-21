@@ -17,6 +17,16 @@
       ...
     }:
     let
+      # Second nixpkgs instance, evaluated only when an unfree package is used.
+      pkgsUnfree =
+        if pkgs.config.allowUnfree then
+          pkgs
+        else
+          import inputs.nixpkgs {
+            inherit system;
+            config.allowUnfree = true;
+          };
+
       deprecationNotices = {
         umu = self.lib.mkDeprecated "warn" config.packages.umu-launcher-git {
           name = "umu";
@@ -141,16 +151,16 @@
 
           osu-mime = pkgs.callPackage ./osu-mime { };
 
-          osu-lazer-bin = pkgs.callPackage ./osu-lazer-bin {
+          osu-lazer-bin = pkgsUnfree.callPackage ./osu-lazer-bin {
             inherit (config.packages) osu-mime;
           };
 
-          osu-lazer-tachyon-bin = pkgs.callPackage ./osu-lazer-bin {
+          osu-lazer-tachyon-bin = pkgsUnfree.callPackage ./osu-lazer-bin {
             inherit (config.packages) osu-mime;
             releaseStream = "tachyon";
           };
 
-          osu-stable = pkgs.callPackage ./osu-stable {
+          osu-stable = pkgsUnfree.callPackage ./osu-stable {
             inherit (config.packages) osu-mime proton-osu-bin umu-launcher-git;
             wine = config.packages.wine-osu;
             wine-discord-ipc-bridge = config.packages.wine-discord-ipc-bridge.override {
@@ -173,12 +183,12 @@
 
           proton-osu-bin = pkgs.callPackage ./proton-osu-bin { inherit pins; };
 
-          roblox-player = pkgs.callPackage ./roblox-player {
+          roblox-player = pkgsUnfree.callPackage ./roblox-player {
             wine = config.packages.wine-tkg;
             inherit (config.packages) wine-discord-ipc-bridge;
           };
 
-          rocket-league = pkgs.callPackage ./rocket-league {
+          rocket-league = pkgsUnfree.callPackage ./rocket-league {
             inherit (config.packages) umu-launcher-git;
             # Ships both the plain `rocket-league` command (EAC on, for online
             # play) and a `bakkesmod` command (EAC off + injector, for offline
@@ -188,7 +198,7 @@
 
           rpc-bridge = pkgs.callPackage ./rpc-bridge { inherit pins; };
 
-          star-citizen = pkgs.callPackage ./star-citizen {
+          star-citizen = pkgsUnfree.callPackage ./star-citizen {
             wine = config.packages.wine-tkg;
             winetricks = config.packages.winetricks-git;
 
@@ -196,9 +206,9 @@
           };
           star-citizen-umu = config.packages.star-citizen.override { useUmu = true; };
 
-          technic-launcher = pkgs.callPackage ./technic-launcher { };
+          technic-launcher = pkgsUnfree.callPackage ./technic-launcher { };
 
-          tmodloader = pkgs.callPackage ./tmodloader {
+          tmodloader = pkgsUnfree.callPackage ./tmodloader {
             dotnet = pkgs.dotnet-runtime_8;
           };
 
@@ -244,11 +254,6 @@
         };
     in
     {
-      _module.args.pkgs = import inputs.nixpkgs {
-        inherit system;
-        config.allowUnfree = true;
-      };
-
       overlayAttrs = packages';
 
       packages = packages' // deprecationNotices;
