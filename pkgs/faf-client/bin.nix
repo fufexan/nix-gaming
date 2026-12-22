@@ -26,8 +26,8 @@
 let
   pname = "faf-client-bin";
 
-  versionStable = "2026.11.2";
-  sha256Stable = "Kndtb0A7eEwYENiqHonMR6u7g1fjVqdW+o4VTyHzozo=";
+  versionStable = "2026.12.0";
+  sha256Stable = "7DpXXAxDY/+J4XbNld74ZlgsctBmZPGtC70hJUDGv34=";
   srcStable = fetchzip {
     url = "https://github.com/FAForever/downlords-faf-client/releases/download/v${versionStable}/faf_unix_${
       builtins.replaceStrings [ "." ] [ "_" ] versionStable
@@ -35,8 +35,8 @@ let
     sha256 = sha256Stable;
   };
 
-  versionUnstable = "2026.11.2";
-  sha256Unstable = "Kndtb0A7eEwYENiqHonMR6u7g1fjVqdW+o4VTyHzozo=";
+  versionUnstable = "2026.12.0";
+  sha256Unstable = "7DpXXAxDY/+J4XbNld74ZlgsctBmZPGtC70hJUDGv34=";
   srcUnstable = fetchzip {
     url = "https://github.com/FAForever/downlords-faf-client/releases/download/v${versionUnstable}/faf_unix_${
       builtins.replaceStrings [ "." ] [ "_" ] versionUnstable

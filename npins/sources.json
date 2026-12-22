@@ -76,10 +76,10 @@
       "version_upper_bound": null,
       "release_prefix": null,
       "submodules": false,
-      "version": "v3.1.1-1",
-      "revision": "9a835c18d53e35ddee477709f5b9b31089bf44cd",
-      "url": "https://gitlab.com/api/v4/projects/Ph42oN%2Fdxvk-gplasync/repository/archive.tar.gz?sha=v3.1.1-1",
-      "hash": "sha256-+dSIRncapLoDikQ7ZmRsakXVZ+TCTYmPRp0KNxewS8Q="
+      "version": "v3.2.1-1",
+      "revision": "0b53a846087a17d55362c4678dec830acd8fc419",
+      "url": "https://gitlab.com/api/v4/projects/Ph42oN%2Fdxvk-gplasync/repository/archive.tar.gz?sha=v3.2.1-1",
+      "hash": "sha256-XxxwZ+lCurol/D0Q08/B3nMSleXPmqrirzutvbjeUzQ="
     },
     "dxvk-gplasync-lowlatency": {
       "type": "GitRelease",
@@ -108,10 +108,10 @@
       "version_upper_bound": null,
       "release_prefix": null,
       "submodules": true,
-      "version": "v3.1.1",
-      "revision": "1e0f92318d6ec7b7286e050d9e24fd01a2d09c92",
+      "version": "v3.2.1",
+      "revision": "d04838865fd525ab3509f57174e569422655496b",
       "url": null,
-      "hash": "sha256-a9BWTdL1ZSA0Rsf2+N/udDPgSEEEU4idWBzXu8C0pY4=",
+      "hash": "sha256-isJjFQHymgW72N4SXBoRTDSI5Nj8Ih5dCJoYVLganoc=",
       "frozen": true
     },
     "dxvk-nvapi": {
@@ -157,10 +157,10 @@
       "version_upper_bound": null,
       "release_prefix": null,
       "submodules": false,
-      "version": "3.4.2",
-      "revision": "08c86081d686c6d878872a9afb24f34746c5beb7",
-      "url": "https://api.github.com/repos/FAForever/java-ice-adapter/tarball/refs/tags/3.4.2",
-      "hash": "sha256-+obufUmUvPweAxfZXGswaLbmE1PJDMJtKA9pdACsSDo="
+      "version": "3.4.3",
+      "revision": "5307fc4b3b6851ff1dc784d5efd98f657de0c4ae",
+      "url": "https://api.github.com/repos/FAForever/java-ice-adapter/tarball/refs/tags/3.4.3",
+      "hash": "sha256-z7WlSaxKdEBOaaysKCOvI65E53rjLC5LyjigWcOtB2w="
     },
     "faf-uid": {
       "type": "GitRelease",
@@ -344,9 +344,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "9f8c4ae4d35c7ff4153267aba9618c026f5f5583",
-      "url": "https://gitlab.winehq.org/api/v4/projects/wine%2Fwine/repository/archive.tar.gz?sha=9f8c4ae4d35c7ff4153267aba9618c026f5f5583",
-      "hash": "sha256-u5nJGAQDCfurY/wzLfbdmJvji45YavkDKuhHGNiVY3g=",
+      "revision": "c8cb72863a2413b76c292ed9f2bd79cfcd1ecb32",
+      "url": "https://gitlab.winehq.org/api/v4/projects/wine%2Fwine/repository/archive.tar.gz?sha=c8cb72863a2413b76c292ed9f2bd79cfcd1ecb32",
+      "hash": "sha256-kG6A7jSaW0Xfm5M4JBNyfrqC0y8dFZIpd/XiWQHxktc=",
       "frozen": true
     },
     "wine-osu-patches": {
@@ -358,9 +358,9 @@
       },
       "branch": "winello",
       "submodules": false,
-      "revision": "2dd71bd943a695821642bac68f84aa79e1887a3d",
-      "url": "https://github.com/whrvt/wine-osu-patches/archive/2dd71bd943a695821642bac68f84aa79e1887a3d.tar.gz",
-      "hash": "sha256-gLmrfbWqAyr2Cs2u8IaPdKinf3bAwB1QAWu1rJsFQMg="
+      "revision": "f40c48c5abb50cbb0b14e5882891a0dd160007cd",
+      "url": "https://github.com/whrvt/wine-osu-patches/archive/f40c48c5abb50cbb0b14e5882891a0dd160007cd.tar.gz",
+      "hash": "sha256-t34Wo/EYmdlctPPiNU8r6yGhUe5HucdBOoHvDt42X3Y="
     },
     "wine-osu-staging": {
       "type": "Git",
@@ -371,9 +371,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "7426bb2fd765b7e3a9d37e61f30875ca76fa6098",
-      "url": "https://gitlab.winehq.org/api/v4/projects/wine%2Fwine-staging/repository/archive.tar.gz?sha=7426bb2fd765b7e3a9d37e61f30875ca76fa6098",
-      "hash": "sha256-tBKlPEFVckM8KIE6QJv9OqflH6gPN/zGmem1Frtf6aU=",
+      "revision": "dc3d298800f5e78ab6f44b0ab8c2f1da93473216",
+      "url": "https://gitlab.winehq.org/api/v4/projects/wine%2Fwine-staging/repository/archive.tar.gz?sha=dc3d298800f5e78ab6f44b0ab8c2f1da93473216",
+      "hash": "sha256-3CMRzv3pBcnxaFUJ+WVZosOAQlaMQOR6puv9GNDJ3io=",
       "frozen": true
     },
     "wine-tkg": {
@@ -398,9 +398,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "f3890f670867b5ffbc3938726db45c0f7d16c8ba",
-      "url": "https://github.com/winetricks/winetricks/archive/f3890f670867b5ffbc3938726db45c0f7d16c8ba.tar.gz",
-      "hash": "sha256-+4Wr7HzriSmdj6V46zuhn/bHFtGktgUKUlfd7nFpdlU="
+      "revision": "cee3f9a8dccb085f0a432dfa27fc5a20064f2700",
+      "url": "https://github.com/winetricks/winetricks/archive/cee3f9a8dccb085f0a432dfa27fc5a20064f2700.tar.gz",
+      "hash": "sha256-iFLpCCtOqHJCBncPPWNGDqzANM6Rzo/8lJC0mChTNnM="
     }
   },
   "version": 8
