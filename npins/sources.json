@@ -344,9 +344,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "c8cb72863a2413b76c292ed9f2bd79cfcd1ecb32",
-      "url": "https://gitlab.winehq.org/api/v4/projects/wine%2Fwine/repository/archive.tar.gz?sha=c8cb72863a2413b76c292ed9f2bd79cfcd1ecb32",
-      "hash": "sha256-kG6A7jSaW0Xfm5M4JBNyfrqC0y8dFZIpd/XiWQHxktc=",
+      "revision": "8233e7e4bd1561efabb57705300cf413f03c2f64",
+      "url": "https://gitlab.winehq.org/api/v4/projects/wine%2Fwine/repository/archive.tar.gz?sha=8233e7e4bd1561efabb57705300cf413f03c2f64",
+      "hash": "sha256-Qyd/ZimyeAioW1Wvh8XwK8Vi7Te8i2u3a5a047SYGJk=",
       "frozen": true
     },
     "wine-osu-patches": {
@@ -358,9 +358,9 @@
       },
       "branch": "winello",
       "submodules": false,
-      "revision": "f40c48c5abb50cbb0b14e5882891a0dd160007cd",
-      "url": "https://github.com/whrvt/wine-osu-patches/archive/f40c48c5abb50cbb0b14e5882891a0dd160007cd.tar.gz",
-      "hash": "sha256-t34Wo/EYmdlctPPiNU8r6yGhUe5HucdBOoHvDt42X3Y="
+      "revision": "205a9b8171a3a67a1940ae5512ea812d185a5bbf",
+      "url": "https://github.com/whrvt/wine-osu-patches/archive/205a9b8171a3a67a1940ae5512ea812d185a5bbf.tar.gz",
+      "hash": "sha256-6sIsZJTB17sWaPcEaMf0w0ZCHXlGhwYsvsM8/G/bG5I="
     },
     "wine-osu-staging": {
       "type": "Git",
@@ -371,9 +371,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "dc3d298800f5e78ab6f44b0ab8c2f1da93473216",
-      "url": "https://gitlab.winehq.org/api/v4/projects/wine%2Fwine-staging/repository/archive.tar.gz?sha=dc3d298800f5e78ab6f44b0ab8c2f1da93473216",
-      "hash": "sha256-3CMRzv3pBcnxaFUJ+WVZosOAQlaMQOR6puv9GNDJ3io=",
+      "revision": "7f2b0278e9a7cba850e7756c5fc1b6bfbce3b575",
+      "url": "https://gitlab.winehq.org/api/v4/projects/wine%2Fwine-staging/repository/archive.tar.gz?sha=7f2b0278e9a7cba850e7756c5fc1b6bfbce3b575",
+      "hash": "sha256-QhuwBxhVCm05b1B9I+cuVnw2dkMu3pfHpeQ0QhPPDxM=",
       "frozen": true
     },
     "wine-tkg": {
