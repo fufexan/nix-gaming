@@ -1,14 +1,14 @@
 {
   "lazer": {
     "query": "map(select(.prerelease | not)) | first | .tag_name",
-    "hash": "sha256-I3i85Hi2kJf+fJ/dDJZRpQlFUo9x/kn1ePMfWfnmp40=",
-    "storePath": "/nix/store/fldqs7d3p0m7wxjad6ck4af77zyq0lnf-osu.AppImage",
-    "version": "2026.1215.0-lazer"
+    "hash": "sha256-uDmFdTLuzgD3TICGO4f8knu4GDEsbgyJ2XXeD4PomT0=",
+    "storePath": "/nix/store/y8418hjzkmvh081r3g5j6acjv17m0zc7-osu.AppImage",
+    "version": "2026.1223.1-lazer"
   },
   "tachyon": {
     "query": "first | .tag_name",
-    "hash": "sha256-Pt6B9dINLUPNqW+CoPsMkKLQs7VqYMFGQy5E+i3ZVng=",
-    "storePath": "/nix/store/jqlz9hdv6xc06prf99f01j8h4g4ls4ww-osu.AppImage",
-    "version": "2026.1223.0-tachyon"
+    "hash": "sha256-uDmFdTLuzgD3TICGO4f8knu4GDEsbgyJ2XXeD4PomT0=",
+    "storePath": "/nix/store/y8418hjzkmvh081r3g5j6acjv17m0zc7-osu.AppImage",
+    "version": "2026.1223.1-lazer"
   }
 }
