@@ -173,9 +173,17 @@
 
           proton-osu-bin = pkgs.callPackage ./proton-osu-bin { inherit pins; };
 
-          roblox-player = pkgs.callPackage ./roblox-player {
-            wine = config.packages.wine-tkg;
-            inherit (config.packages) wine-discord-ipc-bridge;
+          roblox-player = self.lib.mkDeprecated "warn" pkgs.emptyFile {
+            name = "roblox-player";
+            target = "package";
+            date = "2026-12-26";
+            instructions = ''
+              Roblox's Hyperion anti-cheat blocks Wine, so the Windows client
+              cannot start. Use Sober, which runs natively:
+
+              <https://sober.vinegarhq.org>
+              flatpak install flathub org.vinegarhq.Sober
+            '';
           };
 
           rocket-league = pkgs.callPackage ./rocket-league {
