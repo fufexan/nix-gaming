@@ -173,6 +173,11 @@ in
 
         NIX_CFLAGS_COMPILE = "-Wno-incompatible-pointer-types";
 
+        # configure's -static-pie probe links against libc.a, which is absent, so it falls back to
+        # -static -Ttext. The ps0322 preloader patch then fails with an R_X86_64_PC32 overflow on
+        # __executable_start. The preloader links with -nodefaultlibs, so -static-pie works without libc.a.
+        ac_cv_cflags__static_pie = "yes";
+
         prePatch = ''
           patchShebangs tools
           cp -r ${staging}/{patches,staging} .
@@ -181,8 +186,10 @@ in
           python3 ./staging/patchinstall.py DESTDIR="$PWD" --no-autoconf --all
         '';
 
+        # make_specfiles regenerates ntsyscalls.h for -syscall entries that patches add to ntdll.spec.
         postPatch = ''
           ./tools/make_requests
+          ./tools/make_specfiles
           autoreconf -f
         '';
       });
