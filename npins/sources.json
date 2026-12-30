@@ -282,9 +282,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "fce2b8215a8c61b899b6a6bf69138f222085bf6f",
-      "url": "https://github.com/Open-Wine-Components/umu-launcher/archive/fce2b8215a8c61b899b6a6bf69138f222085bf6f.tar.gz",
-      "hash": "sha256-TvjIzhyWnBGkqhK8uA3efxSsQPRq0gdWRq0BVptfnZk="
+      "revision": "abb308d92fa4c4bdb6ba55f3ef346082fd35f454",
+      "url": "https://github.com/Open-Wine-Components/umu-launcher/archive/abb308d92fa4c4bdb6ba55f3ef346082fd35f454.tar.gz",
+      "hash": "sha256-vS93K3iJF/6QKVP+M+D1yUPEKeynYEKTLNNn5kMhoN0="
     },
     "vkd3d-proton": {
       "type": "GitRelease",
