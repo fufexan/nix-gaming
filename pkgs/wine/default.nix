@@ -41,6 +41,7 @@ let
         gecko32
         gecko64
       ];
+      llvm-mingw = callPackage (nixpkgs-wine + "/pkgs/applications/emulators/wine/llvm-mingw.nix") { };
       mingwGccs = with pkgsCross; [
         mingw-msvcrt-i686.buildPackages.gcc13
         mingw-msvcrt-x86_64.buildPackages.gcc13
